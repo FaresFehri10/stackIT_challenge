@@ -9,6 +9,7 @@
   - [Event Management](#2---event-management)
   - [Ticket Management](#3---ticket-management)
   - [Booking Management](#4---booking-management)
+ -  [Future Improvement](#Future-improvements)
 ---
 
 # Environment Installation
@@ -580,3 +581,125 @@ GET /booking/booking/{user_id}
 404 - No booking found
 400 - Ticket are not available now
 ```
+# Future improvements  : 
+Although the current API provides the main event management workflow, several improvements can make the system more realistic, secure, and scalable.
+
+## Improve Data Handling
+
+The current implementation can be improved by introducing more detailed data validation and management.
+
+---
+
+## Ticket Stock Management
+
+Currently, users can select any ticket type:
+
+```
+VIP
+Standard
+Student
+Premium
+```
+
+without checking the real availability of each ticket category.
+
+Possible improvements:
+
+- Add ticket inventory management.
+- Track the quantity available for each ticket type.
+- Prevent users from booking unavailable tickets.
+- Automatically decrease ticket quantity after successful booking.
+- Restore ticket availability after booking cancellation.
+
+Example:
+
+```text
+VIP Tickets:
+Total: 100
+Available: 20
+Booked: 80
+```
+
+---
+
+## Backend Price Management
+
+Currently, users provide the ticket price manually during booking.
+
+This should be managed by the backend to prevent incorrect pricing.
+
+Possible improvements:
+
+- Store ticket prices in the database.
+- Retrieve ticket prices automatically based on:
+  - Event ID.
+  - Ticket type.
+  - User category.
+- Calculate the total booking amount in the backend.
+- Prevent users from modifying ticket prices.
+
+Example:
+
+```text
+VIP Ticket      -> 100€
+Standard Ticket -> 50€
+Student Ticket  -> 30€
+Premium Ticket  -> 150€
+```
+
+---
+
+# Future Features
+
+The following services can be implemented to improve the architecture and functionality of the application.
+
+---
+
+## User Management Service
+
+A dedicated user management system can be added.
+
+Possible features:
+
+- User registration.
+- User authentication.
+- Role management:
+  - Admin.
+  - Owner.
+  - User.
+- Profile management.
+- User booking history.
+- Permission control for protected endpoints.
+
+---
+
+## Payment Service
+
+A separate payment service can be introduced to handle financial operations.
+
+Possible features:
+
+- Payment processing.
+- Payment verification.
+- Payment status tracking.
+- Integration with external payment providers.
+- Payment history management.
+- Refund handling.
+
+---
+
+## Stock Management Service
+
+A stock management service can improve ticket availability handling.
+
+Possible features:
+
+- Real-time ticket availability tracking.
+- Automatic stock updates after booking.
+- Ticket reservation before payment confirmation.
+- Stock restoration after cancellation.
+- Notifications when ticket availability becomes low.
+
+---
+
+
