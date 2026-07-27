@@ -4,13 +4,13 @@
 
 - [Environment Installation](#environment-installation)
 - [Project Structure](#project-structure)
-- [Implemented Features](#implemented-features)
 - [API Documentation](#api-documentation)
   - [Categories Management](#categories-management)
   - [Event Management](#event-management)
   - [Ticket Management](#ticket-management)
   - [Booking Management](#booking-management)
 - [Future Improvements](#future-improvements)
+- [Future Features](#future-features)
 
 # Environment Installation
 
@@ -84,19 +84,19 @@ Project/
 
 # API Documentation
 
-# 1 - Categories Management
+## Categories Management
 
-## Create Category
+### Create Category
 
 An admin is able to create a new category.
 
-### Endpoint
+#### Endpoint
 
 ```
 POST /categories/add-category
 ```
 
-### Body
+#### Body
 
 ```json
 {
@@ -105,19 +105,19 @@ POST /categories/add-category
 }
 ```
 
-### Success Response
+#### Success Response
 
 ```
 201 - Successful Response
 ```
 
-### Error Response
+#### Error Response
 
 ```
 422 - Validation Error
 ```
 
-### Example
+#### Example
 
 ```json
 {
@@ -128,11 +128,11 @@ POST /categories/add-category
 
 ---
 
-## Delete Category
+### Delete Category
 
 An admin is able to delete a category.
 
-### Endpoint
+#### Endpoint
 
 ```
 DELETE /categories/del-category/{cat_id}
@@ -140,14 +140,14 @@ DELETE /categories/del-category/{cat_id}
 
 By parsing a category ID, the admin is able to delete a specific category.
 
-### Response
+#### Response
 
 ```
 204 - Successful Response
 404 - Category is not found
 ```
 
-### Example
+#### Example
 
 ```
 cat_id == 5
@@ -155,17 +155,17 @@ cat_id == 5
 
 ---
 
-## Get All Categories
+### Get All Categories
 
 An owner is able to get all categories.
 
-### Endpoint
+#### Endpoint
 
 ```
 GET /categories/get-categories
 ```
 
-### Response
+#### Response
 
 ```
 200 - Successful Response, all categories will be returned
@@ -174,19 +174,19 @@ GET /categories/get-categories
 
 ---
 
-# 2 - Event Management
+## Event Management
 
-## Create Event
+### Create Event
 
 The owner creates one or many events.
 
-### Endpoint
+#### Endpoint
 
 ```
 POST /event/create
 ```
 
-### Body
+#### Body
 
 ```json
 {
@@ -201,7 +201,7 @@ POST /event/create
 }
 ```
 
-### Response
+#### Response
 
 ```
 201 - New event is created
@@ -210,9 +210,9 @@ POST /event/create
 
 ---
 
-## Get All Events
+### Get All Events
 
-### Endpoint
+#### Endpoint
 
 ```
 GET /
@@ -220,7 +220,7 @@ GET /
 
 Return all events.
 
-### Response
+#### Response
 
 ```
 200 - Successful Response, all events will be returned
@@ -229,17 +229,17 @@ Return all events.
 
 ---
 
-## Get Booked Tickets
+### Get Booked Tickets
 
 Count and return how many tickets are booked for a specific event.
 
-### Endpoint
+#### Endpoint
 
 ```
 GET /event/booked-ticket/{event_id}
 ```
 
-### Response
+#### Response
 
 ```
 200 - Successful Response, number of booked ticket
@@ -248,17 +248,17 @@ GET /event/booked-ticket/{event_id}
 
 ---
 
-## Delete Event
+### Delete Event
 
 Delete an event by parsing event ID.
 
-### Endpoint
+#### Endpoint
 
 ```
 DELETE /event/delete-event/{id}
 ```
 
-### Response
+#### Response
 
 ```
 204 - Successful Response
@@ -267,17 +267,17 @@ DELETE /event/delete-event/{id}
 
 ---
 
-## Update Event
+### Update Event
 
 Update a specific event.
 
-### Endpoint
+#### Endpoint
 
 ```
 PATCH /event/{event_id}
 ```
 
-### Body
+#### Body
 
 ```json
 {
@@ -290,7 +290,7 @@ PATCH /event/{event_id}
 }
 ```
 
-### Response
+#### Response
 
 ```
 200 OK - Updating is done
@@ -299,9 +299,9 @@ PATCH /event/{event_id}
 
 ---
 
-## Get All Bookings
+### Get All Bookings
 
-### Endpoint
+#### Endpoint
 
 ```
 GET /event/all-booking
@@ -309,7 +309,7 @@ GET /event/all-booking
 
 Owner can render all existing bookings.
 
-### Response
+#### Response
 
 ```
 200 - Successful Response, all bookings will be returned
@@ -318,9 +318,9 @@ Owner can render all existing bookings.
 
 ---
 
-## Get All Payments
+### Get All Payments
 
-### Endpoint
+#### Endpoint
 
 ```
 GET /event/all-payment
@@ -328,7 +328,7 @@ GET /event/all-payment
 
 Owner can render all existing payments.
 
-### Response
+#### Response
 
 ```
 200 - Successful Response, all payments will be returned
@@ -337,11 +337,11 @@ Owner can render all existing payments.
 
 ---
 
-## Confirm Payment
+### Confirm Payment
 
 Confirm a booking by changing booking and payment status.
 
-### Endpoint
+#### Endpoint
 
 ```
 PUT /event/confirm-payment/{booking_id}
@@ -349,7 +349,7 @@ PUT /event/confirm-payment/{booking_id}
 
 Owner parses the booking ID.
 
-### Response
+#### Response
 
 ```
 200 OK - Confirmation is done
@@ -359,19 +359,19 @@ Owner parses the booking ID.
 
 ---
 
-# 3 - Ticket Management
+## Ticket Management
 
-## Create Ticket
+### Create Ticket
 
 Create a new ticket.
 
-### Endpoint
+#### Endpoint
 
 ```
 POST /ticket/create-ticket
 ```
 
-### Body
+#### Body
 
 ```json
 {
@@ -391,7 +391,7 @@ Student
 Premium
 ```
 
-### Response
+#### Response
 
 ```
 201 - Ticket created
@@ -400,11 +400,11 @@ Premium
 
 ---
 
-## Cancel Ticket
+### Cancel Ticket
 
 Cancel a ticket by deleting.
 
-### Endpoint
+#### Endpoint
 
 ```
 DELETE /ticket/cancel/{ticket_id}
@@ -412,7 +412,7 @@ DELETE /ticket/cancel/{ticket_id}
 
 An owner is able to delete a ticket by parsing the ticket ID.
 
-### Response
+#### Response
 
 ```
 204 - Deleting succeed
@@ -421,9 +421,9 @@ An owner is able to delete a ticket by parsing the ticket ID.
 
 ---
 
-## Get Tickets By Event
+### Get Tickets By Event
 
-### Endpoint
+#### Endpoint
 
 ```
 GET /ticket/{event_id}
@@ -431,7 +431,7 @@ GET /ticket/{event_id}
 
 Get tickets by event ID.
 
-### Response
+#### Response
 
 ```
 200 OK - All tickets belonging to this event will be rendered
@@ -440,11 +440,11 @@ Get tickets by event ID.
 
 ---
 
-# 4 - Booking Management
+## Booking Management
 
-## Check Available Tickets
+### Check Available Tickets
 
-### Endpoint
+#### Endpoint
 
 ```
 GET /ticket/{event_id}
@@ -452,7 +452,7 @@ GET /ticket/{event_id}
 
 Check which tickets are available.
 
-### Response
+#### Response
 
 ```
 200 OK - All tickets with status "SCHEDULED" will be returned
@@ -461,9 +461,9 @@ Check which tickets are available.
 
 ---
 
-## Get Available Event
+### Get Available Event
 
-### Endpoint
+#### Endpoint
 
 ```
 GET /booking/available/{event_id}
@@ -471,7 +471,7 @@ GET /booking/available/{event_id}
 
 Render an available event by parsing the event ID.
 
-### Response
+#### Response
 
 ```
 200 OK - Event returned
@@ -480,9 +480,9 @@ Render an available event by parsing the event ID.
 
 ---
 
-## Get Event Tickets
+### Get Event Tickets
 
-### Endpoint
+#### Endpoint
 
 ```
 GET /booking/{event_id}
@@ -490,7 +490,7 @@ GET /booking/{event_id}
 
 Get tickets related to an event by parsing an event ID.
 
-### Response
+#### Response
 
 ```
 200 OK - Tickets are returned
@@ -499,17 +499,17 @@ Get tickets related to an event by parsing an event ID.
 
 ---
 
-## Create Booking
+### Create Booking
 
 User is able to create his own booking.
 
-### Endpoint
+#### Endpoint
 
 ```
 POST /booking/book-ticket
 ```
 
-### Body
+#### Body
 
 ```json
 {
@@ -524,7 +524,7 @@ POST /booking/book-ticket
 }
 ```
 
-### Response
+#### Response
 
 ```
 200 OK - Booking is done
@@ -535,17 +535,17 @@ POST /booking/book-ticket
 
 ---
 
-## Payment
+### Payment
 
 Finish your payment by parsing the booking ID.
 
-### Endpoint
+#### Endpoint
 
 ```
 POST /booking/payement
 ```
 
-### Body
+#### Body
 
 ```json
 {
@@ -554,7 +554,7 @@ POST /booking/payement
 }
 ```
 
-### Response
+#### Response
 
 ```
 200 OK - Payment done
@@ -564,24 +564,28 @@ POST /booking/payement
 
 ---
 
-## Get User Booking
+### Get User Booking
 
 Parse the ID to check the booking.
 
-### Endpoint
+#### Endpoint
 
 ```
 GET /booking/booking/{user_id}
 ```
 
-### Response
+#### Response
 
 ```
 200 OK - Render booking
 404 - No booking found
 400 - Ticket are not available now
 ```
-# Future improvements  : 
+
+---
+
+# Future Improvements
+
 Although the current API provides the main event management workflow, several improvements can make the system more realistic, secure, and scalable.
 
 ## Improve Data Handling
@@ -701,5 +705,3 @@ Possible features:
 - Notifications when ticket availability becomes low.
 
 ---
-
-
