@@ -1,16 +1,14 @@
 # Event Management API
 
 ## Table of Contents
-
 - [Environment Installation](#environment-installation)
 - [Project Structure](#project-structure)
 - [Implemented Features](#implemented-features)
 - [API Documentation](#api-documentation)
-  - [Categories Management](#1--categories-management)
-  - [Event Management](#2--event-management)
-  - [Ticket Management](#3--ticket-management)
-  - [Booking Management](#4--booking-management)
-
+  - [Categories Management](#1---categories-management)
+  - [Event Management](#2---event-management)
+  - [Ticket Management](#3---ticket-management)
+  - [Booking Management](#4---booking-management)
 ---
 
 # Environment Installation
