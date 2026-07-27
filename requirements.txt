@@ -1,0 +1,5 @@
+fastapi
+alembic
+sqlalchemy
+pydantic
+uvicorn

@@ -1,0 +1,19 @@
+# Python environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Database files
+*.db
+
+# Alembic cache
+alembic/__pycache__/
+
+# IDE files
+.vscode/
+.idea/
